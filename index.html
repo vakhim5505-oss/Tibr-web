@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ลองกดดูสิ 😏</title>
+
+<style>
+body{
+  margin:0;
+  font-family: sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#89f7fe,#66a6ff);
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:300px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+  font-size:20px;
+}
+
+.btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  margin:10px;
+  font-size:16px;
+}
+
+.yes{
+  background:#4caf50;
+  color:white;
+}
+
+.no{
+  background:#f44336;
+  color:white;
+  position:absolute;
+}
+
+.msg{
+  margin-top:15px;
+  color:#333;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>ເຈົ້າມຶນແມ່ນບໍ 😏</h1>
+
+  <button class="btn yes" onclick="ok()">ແມ່ນ  😎</button>
+  <button class="btn no" id="noBtn">ບໍ່ແມ່ນ ❌</button>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+function ok(){
+  document.getElementById("msg").innerHTML = "ຮູ້ໂຕ 😎🔥";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// กดไม่ได้ + แซว
+noBtn.addEventListener("click", () => {
+  document.getElementById("msg").innerHTML = "บอกแล้วว่ากดไม่ได้ 😆";
+});
+</script>
+
+</body>
+</html>
